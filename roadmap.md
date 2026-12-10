@@ -6,3 +6,4 @@
 - Add a cart drawer, simulated checkout, mandatory 3-day-minimum ready-by date and time selection, and a final receipt; support pickup and local delivery.
 - Verify the app in the browser, run relevant tests, resolve the latest build check, and commit the finished changes.
 - Add the actual local delivery area when the baker provides the location.
+- Pause the remaining customizer, cart, checkout, and date-confirmation work until workspace credits are available again.
