@@ -1,23 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
+import { PetuStore } from "@/components/petu-store";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const homeSearchSchema = z.object({
+  gallery: z.string().default("all").catch("all"),
+});
+
 export const Route = createFileRoute("/")({
+  validateSearch: homeSearchSchema,
+  head: () => ({
+    meta: [
+      { title: "Cakes by Petu | Handcrafted Cakes & Cupcakes" },
+      {
+        name: "description",
+        content:
+          "Explore Cakes by Petu creations and design a custom cake or cupcake order for your celebration.",
+      },
+      { property: "og:title", content: "Cakes by Petu | Handcrafted Cakes & Cupcakes" },
+      {
+        property: "og:description",
+        content:
+          "Explore Cakes by Petu creations and design a custom cake or cupcake order for your celebration.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { gallery } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const safeGallery = ["all", "birthdays", "weddings", "cupcakes", "custom"].includes(gallery)
+    ? gallery
+    : "all";
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <PetuStore
+      galleryFilter={safeGallery}
+      onGalleryFilterChange={(value) =>
+        navigate({ search: (previous) => ({ ...previous, gallery: value }) })
+      }
+    />
   );
 }
