@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep cake pricing and ready-date rules in `src/lib/cake-order.ts` with tests in `src/test/cake-order.test.ts`, so the order flow uses one verified source.
+- Keep simulated checkout client-side and non-persistent; it must never accept or imply a real charge or saved order.

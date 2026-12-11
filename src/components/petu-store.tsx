@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { ArrowDown, ArrowRight, Instagram, Sparkles } from "lucide-react";
 
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PetuOrderBuilder } from "@/components/petu-order-builder";
 import petuBirthdayGold from "@/assets/petu-birthday-gold.asset.json";
 import petuBowCake from "@/assets/petu-bow-cake.asset.json";
 import petuFloralGold from "@/assets/petu-floral-gold.asset.json";
@@ -67,7 +70,10 @@ const creations = [
   },
 ] as const;
 
+type Creation = (typeof creations)[number];
+
 export function PetuStore({ galleryFilter, onGalleryFilterChange }: PetuStoreProps) {
+  const [selectedCreation, setSelectedCreation] = useState<Creation | null>(null);
   const visibleCreations =
     galleryFilter === "all"
       ? creations
@@ -206,7 +212,12 @@ export function PetuStore({ galleryFilter, onGalleryFilterChange }: PetuStorePro
             <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {visibleCreations.map((creation) => (
                 <article key={creation.id} className="group overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-                  <div className={`overflow-hidden bg-muted ${creation.aspect}`}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCreation(creation)}
+                    aria-label={`View details for ${creation.title}`}
+                    className={`block w-full overflow-hidden bg-muted text-left ${creation.aspect}`}
+                  >
                     <img
                       src={creation.image}
                       alt={creation.alt}
@@ -216,13 +227,20 @@ export function PetuStore({ galleryFilter, onGalleryFilterChange }: PetuStorePro
                       decoding="async"
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                  </div>
+                  </button>
                   <div className="p-5">
                     <p className="petu-kicker text-[0.65rem] font-bold text-primary">
                       {galleryTabs.find((tab) => tab.id === creation.category)?.label ?? "Custom"}
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-semibold">{creation.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{creation.size} · Flavor details available on request</p>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCreation(creation)}
+                      className="mt-4 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      See cake details
+                    </button>
                   </div>
                 </article>
               ))}
@@ -242,24 +260,40 @@ export function PetuStore({ galleryFilter, onGalleryFilterChange }: PetuStorePro
           )}
         </section>
 
-        <section id="order" className="petu-section-anchor bg-secondary px-4 py-16 sm:px-8 sm:py-20">
-          <div className="mx-auto max-w-4xl rounded-[2rem] border border-brand-gold/40 bg-card p-7 text-center shadow-sm sm:p-12">
-            <p className="petu-kicker text-xs font-bold text-primary">Your celebration, your design</p>
-            <h2 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">The custom order builder is in progress</h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted-foreground">
-              The cake and cupcake choices, sample-price calculator, cart, and date-confirmation steps are not active in this preview yet.
-            </p>
-            <a
-              href="https://www.instagram.com/cakes_by_petu/"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border px-5 text-sm font-semibold transition-colors hover:bg-secondary"
-            >
-              <Instagram aria-hidden="true" className="size-4" /> Visit Cakes by Petu on Instagram
-            </a>
-          </div>
-        </section>
+        <PetuOrderBuilder />
       </main>
+
+      <Dialog open={Boolean(selectedCreation)} onOpenChange={(open) => !open && setSelectedCreation(null)}>
+        {selectedCreation ? (
+          <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:max-w-xl sm:p-7">
+            <DialogHeader className="pr-8 text-left">
+              <p className="petu-kicker text-[0.65rem] font-bold text-primary">
+                {galleryTabs.find((tab) => tab.id === selectedCreation.category)?.label ?? "Custom"}
+              </p>
+              <DialogTitle className="font-display text-3xl">{selectedCreation.title}</DialogTitle>
+              <DialogDescription>{selectedCreation.size}</DialogDescription>
+            </DialogHeader>
+            <img
+              src={selectedCreation.image}
+              alt={selectedCreation.alt}
+              className="max-h-[42vh] w-full rounded-2xl object-cover"
+            />
+            <div className="rounded-2xl bg-secondary/60 p-4 text-sm leading-6">
+              <p><span className="font-semibold">Size:</span> {selectedCreation.size}</p>
+              <p className="mt-1 text-muted-foreground">
+                Flavour details for this past creation are not listed; ask Petu about options for your order.
+              </p>
+            </div>
+            <a
+              href="#order"
+              onClick={() => setSelectedCreation(null)}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Order something similar <ArrowRight aria-hidden="true" className="size-4" />
+            </a>
+          </DialogContent>
+        ) : null}
+      </Dialog>
 
       <footer className="border-t border-border bg-background px-4 py-8 text-center text-sm text-muted-foreground sm:px-8">
         <p className="font-display text-xl font-semibold text-foreground">Cakes by Petu</p>
