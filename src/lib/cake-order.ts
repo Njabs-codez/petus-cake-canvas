@@ -1,4 +1,4 @@
-export const CAKE_SIZES = ["6-inch", "8-inch", "10-inch", "2-Tier"] as const;
+export const CAKE_SIZES = ["15 cm", "20 cm", "25 cm", "2-Tier"] as const;
 export const CUPCAKE_BOXES = [6, 12, 24] as const;
 export const SPONGE_FLAVORS = ["Vanilla Bean", "Rich Chocolate", "Red Velvet", "Lemon"] as const;
 export const FROSTING_FLAVORS = [
@@ -37,9 +37,9 @@ export interface CakeOrderDraft {
 
 export const SAMPLE_PRICES = {
   cakes: {
-    "6-inch": 680,
-    "8-inch": 920,
-    "10-inch": 1250,
+    "15 cm": 680,
+    "20 cm": 920,
+    "25 cm": 1250,
     "2-Tier": 2250,
   } satisfies Record<CakeSize, number>,
   cupcakes: {
@@ -71,7 +71,7 @@ export const ADD_ON_LABELS: Record<AddOnId, string> = {
 export function createDefaultOrder(): CakeOrderDraft {
   return {
     productType: "cake",
-    cakeSize: "6-inch",
+    cakeSize: "15 cm",
     cupcakeBox: 6,
     spongeFlavor: "Vanilla Bean",
     frostingFlavor: "Vanilla Buttercream",

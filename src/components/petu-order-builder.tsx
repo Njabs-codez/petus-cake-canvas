@@ -188,7 +188,7 @@ export function PetuOrderBuilder() {
                 <>
                   <p className="mt-1 text-sm text-muted-foreground">{receipt.deliveryAddress}</p>
                   <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                    Delivery area and any delivery charge must be confirmed with Petu; they are not included in this sample total.
+                    Uber courier delivery is available in Pretoria and Centurion. The courier fee is paid directly by you to Uber, is not included in this sample total, and no courier is booked by this preview.
                   </p>
                 </>
               ) : null}
@@ -416,7 +416,7 @@ export function PetuOrderBuilder() {
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   {([
                     ["pickup", "Pickup", "Collect your order"],
-                    ["delivery", "Local delivery", "Area to be confirmed"],
+                    ["delivery", "Local delivery", "Pretoria & Centurion · Uber courier"],
                   ] as const).map(([value, title, description]) => (
                     <label
                       key={value}
@@ -454,7 +454,7 @@ export function PetuOrderBuilder() {
                     placeholder="Street address and suburb"
                   />
                   <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                    Please confirm your area and any delivery charge with Petu. No delivery fee is included in this sample total.
+                    For Pretoria and Centurion, the Uber courier fee is set by Uber and paid directly by you to Uber. It is separate from this sample total; this preview does not book a courier.
                   </p>
                 </div>
               ) : null}
@@ -465,7 +465,7 @@ export function PetuOrderBuilder() {
                   <span className="font-bold">{formatRand(cartTotal)}</span>
                 </div>
                 {fulfillment === "delivery" ? (
-                  <p className="mt-2 text-xs text-muted-foreground">Any delivery charge is not included.</p>
+                  <p className="mt-2 text-xs text-muted-foreground">If you choose delivery, the Uber courier fee is paid directly by you to Uber and is not included.</p>
                 ) : null}
               </div>
               <button
@@ -740,7 +740,7 @@ export function PetuOrderBuilder() {
                   <span>{formatRand(cartTotal)}</span>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  Example prices only. Any local delivery charge is arranged with Petu and is not included.
+                  Example prices only. For delivery in Pretoria or Centurion, the Uber courier fee is paid directly by the customer to Uber and is not included.
                 </p>
                 <button
                   type="button"

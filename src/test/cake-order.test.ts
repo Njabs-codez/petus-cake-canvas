@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  CAKE_SIZES,
+  SAMPLE_PRICES,
   calculateOrderTotal,
   createDefaultOrder,
   getEarliestReadyDate,
@@ -8,6 +10,13 @@ import {
 } from "@/lib/cake-order";
 
 describe("custom cake order rules", () => {
+  it("offers cake sizes in metric with the existing sample prices", () => {
+    expect(CAKE_SIZES).toEqual(["15 cm", "20 cm", "25 cm", "2-Tier"]);
+    expect(SAMPLE_PRICES.cakes["15 cm"]).toBe(680);
+    expect(SAMPLE_PRICES.cakes["20 cm"]).toBe(920);
+    expect(SAMPLE_PRICES.cakes["25 cm"]).toBe(1250);
+  });
+
   it("calculates a sample total from the selected size and add-ons", () => {
     const order = createDefaultOrder();
     order.addOns = ["topper", "chocolateDrip"];
