@@ -1,0 +1,14 @@
+Cake site:
+- Problems or wants:
+  - Manage bookings
+  - Cake Bookings on calendar (as reminders)
+  - Needs her own screen to see these orders
+- Questions:
+  - What is the base cake?
+  - Customisations options and their price?
+  - Payments?
+  - Automated completion messages?
+- Gotchas:
+  - If automated messages are needed? WhatsApp API is not free
+  - To keep the application up:
+    - Every 5 or 6 months rota
